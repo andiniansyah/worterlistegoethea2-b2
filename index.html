@@ -1249,24 +1249,19 @@
     function inferQuizTheme(text, fallback = "Kehidupan Sehari-hari") {
   const value = String(text || "").toLocaleLowerCase("de-DE");
 
-  const themePatterns = {
-    "Prüfung & Aufgaben": /\b(prüfung|aufgabe|test|prüfungsteil|übung|lösung)\b/i,
-    "Technik & digitale Medien": /\b(computer|handy|internet|digital|datei|software|tablet)\b/i,
-    "Länder & Nationalitäten": /\b(deutschland|indonesien|österreich|schweiz|land|nationalität)\b/i,
-    "Perjalanan & Transportasi": /\b(zug|bahn|bus|bahnhof|reise|flugzeug|ticket|fahren|verkehr)\b/i,
-    "Makanan & Minuman": /\b(essen|trinken|brot|wasser|milch|kochen|restaurant|gemüse)\b/i,
-    "Kerja & Profesi": /\b(arbeit|beruf|job|bewerbung|chef|kollege|firma|büro)\b/i,
-    "Kesehatan & Tubuh": /\b(krank|arzt|krankenhaus|körper|schmerz|gesundheit)\b/i,
-    "Alam, Cuaca & Lingkungan": /\b(wetter|regen|sonne|wind|natur|umwelt|baum|blume)\b/i,
-    "Belajar & Pendidikan": /\b(schule|lernen|studium|kurs|lehrer|universität|sprache)\b/i,
-    "Belanja & Keuangan": /\b(geld|kaufen|verkaufen|preis|kosten|konto|bezahlen)\b/i,
-    "Familie, Beziehungen & Gefühle": /\b(familie|mutter|vater|freund|liebe|gefühl)\b/i,
-    "Hiburan, Budaya & Hobi": /\b(film|musik|buch|spiel|sport|hobby|konzert)\b/i
-  };
+  const patterns = [
+    ["Perjalanan & Transportasi", /\b(zug|bahn|bus|bahnhof|reise|flugzeug|ticket|verkehr)\b/i],
+    ["Makanan & Minuman", /\b(essen|trinken|brot|wasser|milch|kochen|restaurant)\b/i],
+    ["Kerja & Profesi", /\b(arbeit|beruf|job|bewerbung|chef|kollege|firma|büro)\b/i],
+    ["Kesehatan & Tubuh", /\b(krank|arzt|krankenhaus|körper|schmerz|gesundheit)\b/i],
+    ["Alam, Cuaca & Lingkungan", /\b(wetter|regen|sonne|wind|natur|umwelt|baum|blume)\b/i],
+    ["Belajar & Pendidikan", /\b(schule|lernen|studium|kurs|lehrer|universität)\b/i],
+    ["Belanja & Keuangan", /\b(geld|kaufen|verkaufen|preis|kosten|konto|bezahlen)\b/i],
+    ["Hiburan, Budaya & Hobi", /\b(film|musik|buch|spiel|sport|hobby|konzert)\b/i]
+  ];
 
-  for (const rule of QUIZ_THEME_RULES) {
-    const pattern = themePatterns[rule.name];
-    if (pattern && pattern.test(value)) return rule.name;
+  for (const [name, regex] of patterns) {
+    if (regex.test(value)) return name;
   }
 
   return fallback;
