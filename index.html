@@ -1247,10 +1247,30 @@
 
     const QUIZ_THEME_RULES = APP_DATA.QUIZ_THEME_RULES;;
     function inferQuizTheme(text, fallback = "Kehidupan Sehari-hari") {
-      const value = String(text || "").toLocaleLowerCase("de-DE");
-      for (const rule of QUIZ_THEME_RULES) if (rule.re.test(value)) return rule.name;
-      return fallback;
-    }
+  const value = String(text || "").toLocaleLowerCase("de-DE");
+
+  const themePatterns = {
+    "Prüfung & Aufgaben": /\b(prüfung|aufgabe|test|prüfungsteil|übung|lösung)\b/i,
+    "Technik & digitale Medien": /\b(computer|handy|internet|digital|datei|software|tablet)\b/i,
+    "Länder & Nationalitäten": /\b(deutschland|indonesien|österreich|schweiz|land|nationalität)\b/i,
+    "Perjalanan & Transportasi": /\b(zug|bahn|bus|bahnhof|reise|flugzeug|ticket|fahren|verkehr)\b/i,
+    "Makanan & Minuman": /\b(essen|trinken|brot|wasser|milch|kochen|restaurant|gemüse)\b/i,
+    "Kerja & Profesi": /\b(arbeit|beruf|job|bewerbung|chef|kollege|firma|büro)\b/i,
+    "Kesehatan & Tubuh": /\b(krank|arzt|krankenhaus|körper|schmerz|gesundheit)\b/i,
+    "Alam, Cuaca & Lingkungan": /\b(wetter|regen|sonne|wind|natur|umwelt|baum|blume)\b/i,
+    "Belajar & Pendidikan": /\b(schule|lernen|studium|kurs|lehrer|universität|sprache)\b/i,
+    "Belanja & Keuangan": /\b(geld|kaufen|verkaufen|preis|kosten|konto|bezahlen)\b/i,
+    "Familie, Beziehungen & Gefühle": /\b(familie|mutter|vater|freund|liebe|gefühl)\b/i,
+    "Hiburan, Budaya & Hobi": /\b(film|musik|buch|spiel|sport|hobby|konzert)\b/i
+  };
+
+  for (const rule of QUIZ_THEME_RULES) {
+    const pattern = themePatterns[rule.name];
+    if (pattern && pattern.test(value)) return rule.name;
+  }
+
+  return fallback;
+}
     function germanThemeLabel(theme) {
       const labels = {
         "Perjalanan & Transportasi":"Reisen & Verkehr",
